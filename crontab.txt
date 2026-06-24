@@ -1,0 +1,46 @@
+mxv-ms-api-01, mxv-ms-api-02, mxv-ms-api-04
+*/15 * * * * /opt/MONITOR/check-performance.sh 2>&1 | tee -a /opt/MONITOR/logs/check-performance.cron.log
+*/5 * * * * /opt/MONITOR/check-services.sh 2>&1 | tee -a /opt/MONITOR/logs/check-services.cron.log
+0 1 * * * /opt/MONITOR/compress-log.sh 2>&1 | tee -a /opt/MONITOR/logs/compress-log.cron.log
+40 4 * * * /opt/MONITOR/autorestart-services.sh 2>&1 | tee -a /opt/MONITOR/logs/autorestart-services.cron.log #summer
+40 5 * * * /opt/MONITOR/autorestart-services.sh 2>&1 | tee -a /opt/MONITOR/logs/autorestart-services.cron.log #winter
+
+mxv-ms-app-*
+*/15 * * * * /opt/MONITOR/check-performance.sh 2>&1 | tee -a /opt/MONITOR/logs/check-performance.cron.log
+
+*/5 * * * * /opt/MONITOR/check-services.sh 2>&1 | tee -a /opt/MONITOR/logs/check-services.cron.log
+#*/5 0-4,7-23 * * * /opt/MONITOR/check-services.sh 2>&1 | tee -a /opt/MONITOR/logs/check-services.cron.log #app-01,app-02 #summer
+#*/5 0-5,8-23 * * * /opt/MONITOR/check-services.sh 2>&1 | tee -a /opt/MONITOR/logs/check-services.cron.log #app-01,app-02 #winter
+*/1 0-4,6-23 * * * /opt/MONITOR/check-services.sh 2>&1 | tee -a /opt/MONITOR/logs/check-services.cron.log #app-05 #summer
+#2-59/1 5 * * * /opt/MONITOR/check-services.sh 2>&1 | tee -a /opt/MONITOR/logs/check-services.cron.log #app-05 #summer
+*/1 0-5,7-23 * * * /opt/MONITOR/check-services.sh 2>&1 | tee -a /opt/MONITOR/logs/check-services.cron.log #app-05 #winter
+#2-59/1 6 * * * /opt/MONITOR/check-services.sh 2>&1 | tee -a /opt/MONITOR/logs/check-services.cron.log #app-05 #winter
+
+0 1 * * * /opt/MONITOR/compress-log.sh 2>&1 | tee -a /opt/MONITOR/logs/compress-log.cron.log
+
+#40 4 * * * /opt/MONITOR/autorestart-services.sh 2>&1 | tee -a /opt/MONITOR/logs/autorestart-services.cron.log #summer
+#40 5 * * * /opt/MONITOR/autorestart-services.sh 2>&1 | tee -a /opt/MONITOR/logs/autorestart-services.cron.log #winter
+#5 4 * * * /opt/MONITOR/autorestart-services.sh 2>&1 | tee -a /opt/MONITOR/logs/autorestart-services.cron.log #app-05 #summer
+#5 5 * * * /opt/MONITOR/autorestart-services.sh 2>&1 | tee -a /opt/MONITOR/logs/autorestart-services.cron.log #app-05 #winter
+
+30 06 1,16 * * /opt/report-service/scripts/export-monthly-rpt.sh >> /opt/report-service/logs/monthly-report.log 2>&1 # app-08
+01 00 * * * find /opt/market-management/files -type f -mtime +2 -delete #app-07,app-08
+
+00 10 * * SAT curl -H "Authorization: Bearer a95e60eab94d21e0c994ef714ecec8acc8cbe49a9c8815064c5f98baec24eef6" -X POST http://localhost:8001/margin/admin/updateMarginAll 2>&1 | tee -a /opt/MONITOR/logs/admin-tool.cron.log # app-01
+
+mxv-ms-db-01
+*/15 * * * * /opt/MONITOR/check-performance.sh 2>&1 | tee -a /opt/MONITOR/logs/check-performance.cron.log
+#05 5 * * * /opt/MONITOR/backup-mongodb.sh 2>&1 | tee -a /opt/MONITOR/logs/backup-mongodb.cron.log #summer
+#05 6 * * * /opt/MONITOR/backup-mongodb.sh 2>&1 | tee -a /opt/MONITOR/logs/backup-mongodb.cron.log #winter
+
+newgen-dev-app02 (dev)
+*/15 * * * * /opt/MONITOR-dev/check-performance.sh 2>&1 | tee -a /opt/MONITOR-dev/logs/check-performance.cron.log
+*/5 * * * * /opt/MONITOR-dev/check-services.sh 2>&1 | tee -a /opt/MONITOR-dev/logs/check-services.cron.log
+0 1 * * * /opt/MONITOR-dev/compress-log.sh 2>&1 | tee -a /opt/MONITOR-dev/logs/compress-log.cron.log
+40 4 * * * /opt/MONITOR-dev/autorestart-services.sh 2>&1 | tee -a /opt/MONITOR-dev/logs/autorestart-services.cron.log
+
+newgen-dev-app02 (stg)
+*/15 * * * * /opt/MONITOR-stg/check-performance.sh 2>&1 | tee -a /opt/MONITOR-stg/logs/check-performance.cron.log
+*/5 * * * * /opt/MONITOR-stg/check-services.sh 2>&1 | tee -a /opt/MONITOR-stg/logs/check-services.cron.log
+0 1 * * * /opt/MONITOR-stg/compress-log.sh 2>&1 | tee -a /opt/MONITOR-stg/logs/compress-log.cron.log
+40 4 * * * /opt/MONITOR-stg/autorestart-services.sh 2>&1 | tee -a /opt/MONITOR-stg/logs/autorestart-services.cron.log
